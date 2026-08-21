@@ -1,0 +1,495 @@
+﻿The Core Four -
+
+
+Compute Service
+Storage Service
+Database Service
+Network Service
+
+
+Compute Services -
+
+
+Compute Engine
+GKE
+Cloud Run
+App Engine
+
+
+Storage and Databases
+
+
+Cloud Storage
+Cloud SQL
+Cloud Spanner
+Cloud Bigtable
+
+
+Networking
+
+
+VPC
+Cloud Load Balancing
+Cloud CDN
+
+
+Big Data and Analytics
+
+
+BigQuery - SQL Analytics
+DataFlow - Stream and Batch Processing
+Dataproc - Apache Spark and Hadoop 
+
+
+AI & ML 
+
+
+Vertex AI
+Notebook LLM
+
+
+—------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Global Regions and AZs
+
+
+Global Regions = 43
+AZs                   = 130
+
+
+Every general purpose region offers at least 3 zones to safeguard against single points of failure. 
+
+
+
+
+—------------------------------------------------------------------------------------------------------------------------------------------
+Google Compute Engine :-
+
+Custom VMs for legacy applications requiring full OS access 
+( IaaS )
+
+
+Google Kubernetes Engine :-
+
+Managed orchestration for complex, scalable microservices architecture( CaaS ).
+
+
+Google Cloud Run :-
+
+
+Serverless container execution scaling to zero: ideal for webapps and APIs ( PaaS )
+
+
+—------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Relational / SQL 
+
+
+Cloud SQL  - For standard managed MySQL/PostgresSQL
+
+
+Spanner - For horizontally scalable, global consistency 
+
+
+Non-Relational / No SQL 
+
+
+FireStore - For serverless, document-based web/mobile sync.
+
+
+                   Serverless -> NoSQL Document Store -> Global Scale
+
+
+Bigtable - For low-latency analytics.
+
+
+Unstructured Data 
+
+
+Cloud Storage - Object storage for unstructured blobs( images, backups ) with customizable lifecycle tiers.
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Security IAM 
+
+
+Principal ( WHO ) - A Google Account, Group, or Service Account
+
+
+Role ( WHAT ) - A collection of permissions. Favor granular roles over basic roles.
+
+
+The Binding - The policy attaching the Principal to the Role on a specific resource.
+
+
+(  Service Accounts : Non-human identities designed strictly for machine-to-machine authentication )
+
+
+Engineer’s Toolkit 
+
+
+Cloud Console - The web-based GUI for visual exploration, dashboarding, and rapid prototyping.
+
+
+gcloud CLI - The primary command-line tool for scripting  and managing resources locally.
+
+
+Cloud Shell - A free, browser-based administrative machine pre-loaded with developer tools and persistent storage
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+What are the compute storage families
+What are the object lifecycle families
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+GCP No SQL Ecosystem
+
+
+Cloud Firestore - Serverless document database for mobile/web apps with real-time sync and multi-region ACID compliance.
+
+
+Serverless Document Store ( Collections ) 
+
+
+Strong Persistent Replication
+
+
+< 1TB
+
+
+Cloud Bigtable - Wide column NoSQL for petabyte-scale streaming, time-series, and analytical workloads
+
+
+>= 1 TB
+
+
+High Velocity Wide-Column Data
+
+
+Wide Column Key-Value
+
+
+Persistent Distributed Storage
+
+
+Sparse, Multidimensional Map : Indexed by Row Key, Column Family, Column Qualifier, and Timestamp.
+
+
+Column Families: Logical grouping of related columns configured at table setup.
+
+
+Timestamped Cell Versions: Each cell retains multiple versions ordered by time for easy historical auditing
+
+
+Lexicographical Order: Rows sorted alphabetically by Row Key.
+
+
+Do not use sequential timestamps as row key prefixes.
+
+
+SIngle-Row Atomicity : Operations atomic only at individual row level.
+No Cross-Row ACID : Does not support transactions spanning multiple rows.
+
+
+
+
+Performance Metrics : 
+  Ultra-Low Latency - Consistently achieves single-digit millisecond latency for heavy read/write workloads.
+  Scale/Node - Each SSD node handles ~10000 QP ( READ/WRITES ) or ~22 MB/s throughput.
+  Zero Downtime - Add or remove cluster node dynamically without restarting application workloads.
+  
+
+
+Cloud MemoryStore 
+
+
+In-memory key-value/Redis
+
+
+Fully managed in-memory datastore for Redis and Memcached delivering sub-millisecond caching performance.
+
+
+Memorystore for Redis
+
+
+Rich Data Structures : Hashes, Lists, Sets, Sorted Sets, Bitmaps, and Geospatial.
+Memorystore for Memcached
+
+
+Multithreaded Caching : Designed for pure key-value caching workloads.
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+
+CAP Theorem ( Consistency, Availability and Partition Tolerance ) :- Distributed Systems
+
+
+States a distributed system can only provide 2 of 3 guarantees during a network partition:
+
+
+Consistency - Same data across replicas,
+Availability - Every request get a non-error response
+Partition Tolerance - Surviving Network Breaks
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+GCP Cloud Storage
+
+
+2,5
+
+
+Block Storage 
+
+
+1.Google Persistent Disk ( PD )
+
+
+Network Attached storage transparently attached to Compute Engine VMs.
+
+
+Built-in automatic synchronous replication across physical drives within a zone.
+
+
+Dynamically resize capacity and after performance tiers without VM reboot or downtime.
+
+
+Automated encryption at rest using Google-managed or customer KMS keys.
+
+
+Persistent Disk Types -
+  
+  Standard HDD
+  Balanced SSD
+  Performance SSD
+  Extreme SSD
+
+
+2.Google Cloud HyperDisk
+   
+   HyperDisk Balanced
+   HyperDisk Throughput
+   HyperDisk Extreme
+
+
+3.Local SSD : Ultra Low Latency Ephemeral
+
+
+   Physically attached directly to the physical host server running your VM ( NVMe interface ).
+
+
+   Delivers ultra-low, sub-millisecond latencies and up to 2.4 Million+ Read IOPS.
+   
+   Ephemeral Life Cycle : Data does not persist when VM is stopped or deleted.
+
+
+Object Storage
+
+
+Globally unique named containers storing your data objects.
+
+
+Immutable binary files composed of payload and custom key-value metadata tags.
+
+
+Accessed globally via HTTP REST APIs,  SDKs and gcloud storage CLI tools.
+
+
+Bucket Location -
+  
+  Regional - Data stored in a specific GCP region.
+  
+ Dual Region - Replicated across two specific regional locations for geo-redundancy
+
+
+ Multi Region - Stores data across large geographic footprints.
+
+
+ Object Storage Classes 
+
+
+   Standard : Hot Data - Accessed frequently. Zero retrieval fee, highest monthly storage cost
+
+
+   Nealine : Warm Data - Accessed < 1x/month 30-day min storage duration, low retrieval fee.
+
+
+   Coldline : Cold Data - Accessed <1x/quarter, 90 day min storage duration,higher retrieval fee.
+
+
+   Archive : Frozen Data - Accessed < 1x/year. 365-day min storage duration, lowest storage cost.
+
+
+Lifecycle Management & Autoclass
+
+
+  Object Lifecycle Management ( OLM ) - Define custom JSON policies to automate object transitions based on age, versioning, or creation date.
+
+
+Move to Nearline after 30 days
+Move to Coldine after 90 days
+Permanently delete after 365 days.
+
+
+GCS Autoclass 
+ 
+Fully automated tiering service that shifts objects between storage classes dynamically based on real-time access patterns.
+
+
+No manual policies configuration needed
+Eliminates retrieval fee surprises.
+Automatically moves dormant data to cold tiers
+
+
+
+
+Bucket Security and Encryption
+
+
+  GMEK ( Default )
+  
+   CMKE ( KMS ) 
+ 
+    Bucket Lock ( WORM ) : Compliance Retention: Write Once, Read Many. Locks bucket policies to prevent    
+    object modification or deletion for SEC/FINFRA rules.
+
+
+Managed File Storage 
+
+
+Filestore -
+
+
+Filestore is like a central shared office network drive - everyone on the team can open,edit and save files in the exact same directory concurrently.
+
+
+Fully managed Network Attached Storage ( NAS ) supporting standard NFS( NFSv3 ) protocol.
+
+
+Delivers full POSIX compliance ( file locking, directory trees, Unix permissions ).
+
+
+Attached simultaneously to multiple GCE VMs and GKE worker nodes ( ReadWriteMany )
+
+
+Filestore Service Tiers
+
+
+Basic Tier - Entry level shared file shares for development, testing, and small legacy application
+
+
+High Scale Tier - Optimized for processing massive parallel datasets, genomics and high performance computing clusters
+
+
+Enterprise Tier - Built for SAP production instances with synchronous multi-zone replication out of the box for zero data loss.
+
+
+NetApp Volumes
+
+
+  Dual-Protocol Capabilities  - Supports both NFS and SMB/CIFS natively. Perfect for enterprise windows and 
+  Linux hybrid deployments.
+
+
+  Advanced Storage Features - Instant zero-impact snapshots, thing cloning, cross-region replication, inline 
+  deduplication, and data compression
+
+
+
+
+Filestore vs NetApp Volumes
+
+
+Google Cloud Filestore - Native Google CLoud managed NFS file shares for GKE and Linux
+                                        Supports protocols NFSv3, NFSv4
+                                        Basic Snapshots and Backups.
+                                        Scale : 1TiB up to 100+TiB per instance
+                                        Basic performance tiers.
+
+
+Google Cloud NetApp Volumes - Enterprise-grade, multi-protocol file storage powered by ONTAP.
+                                                      Supports protocols NFSv3, NFSv4, SMB, Multiprotocol, iSCSI,NVMe/TCP,S3
+                                                     Scale: 1GiB to 3 PiB with advanced performance. ONTAP data protection.
+
+
+
+
+Data Transfer / Migration
+
+
+Storage Transfer Service
+
+
+Acts like an automated night shift worker copying new or modified files across clouds while you sleep.
+ 
+Multi-Cloud Ingestion - Automate online data transfer from AWS S3, Azure Blob, and HTTP endpoints directly into GCS buckets.
+
+
+On-Premise Agent - Install lightweight local agent to stream POSIX file shares into GCP securely over public internet or interconnect.
+
+
+Automation and Sync - Scheduled recurring transfer jobs, delta syncs, bandwidth throttling, and end-to-end data integrity validation.
+
+
+Transfer Appliance 
+
+
+Ruggedized physical storage hardware server shipped directly to your datacenter.
+
+
+Available configurations: TA40 ( 40TB ) and TA300 ( 300TB ) usable capacity.
+
+
+AES-256  local hardware encryption is enforced before data copy; you retain decryption keys.
+
+
+When online network transfer time over WAN exceeds 1-2 weeks, ship a physical Transfer Appliance!!
